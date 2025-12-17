@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounting Firm Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #ecf0f1;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: transparent;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .nav-tab:hover {
+            background: #d5dbdb;
+        }
+
+        .nav-tab.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        table thead {
+            background: #34495e;
+            color: white;
+        }
+
+        table th,
+        table td {
+            padding: 15px;
+            text-align: left;
+        }
+
+        table tbody tr {
+            border-bottom: 1px solid #ecf0f1;
+            transition: background 0.3s;
+        }
+
+        table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #3498db;
+        }
+
+        .dashboard-card h3 {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .dashboard-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tab {
+                font-size: 0.9em;
+                padding: 15px 10px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏢 Accounting Firm Management System</h1>
+            <p>Integrated Client Ledger, Tax Filing & Payroll Management</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('dashboard')">Dashboard</button>
+            <button class="nav-tab" onclick="switchTab('ledger')">Client Ledger</button>
+            <button class="nav-tab" onclick="switchTab('tax')">Tax Filing</button>
+            <button class="nav-tab" onclick="switchTab('payroll')">Payroll</button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="section">
+                <h2>System Overview</h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Total Clients</h3>
+                        <div class="value" id="totalClients">0</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Pending Tax Returns</h3>
+                        <div class="value" id="pendingTax">0</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Active Employees</h3>
+                        <div class="value" id="activeEmployees">0</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Monthly Payroll</h3>
+                        <div class="value" id="monthlyPayroll">$0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Recent Activity</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Activity</th>
+                                <th>Module</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activityLog">
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: #7f8c8d;">No recent activity</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Client Ledger Tab -->
+        <div id="ledger" class="tab-content">
+            <div class="alert alert-success" id="ledgerAlert"></div>
+            
+            <div class="section">
+                <h2>Add New Client</h2>
+                <form id="clientForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Client Name *</label>
+                            <input type="text" id="clientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Company Name</label>
+                            <input type="text" id="companyName">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" id="clientEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="clientPhone">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Account Type *</label>
+                            <select id="accountType" required>
+                                <option value="">Select Type</option>
+                                <option value="individual">Individual</option>
+                                <option value="business">Business</option>
+                                <option value="corporate">Corporate</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Opening Balance</label>
+                            <input type="number" id="openingBalance" value="0" step="0.01">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Client</button>
+                    <button type="reset" class="btn btn-danger">Clear Form</button>
+                </form>
+            </div>
+
+            <div class="section">
+                <h2>Client Ledger</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Client ID</th>
+                                <th>Name</th>
+                                <th>Company</th>
+                                <th>Email</th>
+                                <th>Account Type</th>
+                                <th>Balance</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientList">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: #7f8c8d;">No clients added yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tax Filing Tab -->
+        <div id="tax" class="tab-content">
+            <div class="alert alert-success" id="taxAlert"></div>
+            
+            <div class="section">
+                <h2>File New Tax Return</h2>
+                <form id="taxForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Client Name *</label>
+                            <input type="text" id="taxClientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tax Year *</label>
+                            <select id="taxYear" required>
+                                <option value="">Select Year</option>
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                                <option value="2022">2022</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Filing Type *</label>
+                            <select id="filingType" required>
+                                <option value="">Select Type</option>
+                                <option value="individual">Individual (1040)</option>
+                                <option value="business">Business (1120)</option>
+                                <option value="partnership">Partnership (1065)</option>
+                                <option value="sCorpation">S-Corporation (1120S)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Due Date *</label>
+                            <input type="date" id="taxDueDate" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gross Income</label>
+                            <input type="number" id="grossIncome" value="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Total Deductions</label>
+                            <input type="number" id="totalDeductions" value="0" step="0.01">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <textarea id="taxNotes" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">File Tax Return</button>
+                    <button type="reset" class="btn btn-danger">Clear Form</button>
+                </form>
+            </div>
+
+            <div class="section">
+                <h2>Tax Filing Records</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Filing ID</th>
+                                <th>Client</th>
+                                <th>Tax Year</th>
+                                <th>Type</th>
+                                <th>Due Date</th>
+                                <th>Gross Income</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="taxList">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: #7f8c8d;">No tax returns filed yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payroll Tab -->
+        <div id="payroll" class="tab-content">
+            <div class="alert alert-success" id="payrollAlert"></div>
+            
+            <div class="section">
+                <h2>Add Employee</h2>
+                <form id="payrollForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Employee Name *</label>
+                            <input type="text" id="empName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Employee ID *</label>
+                            <input type="text" id="empId" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Department *</label>
+                            <select id="empDept" required>
+                                <option value="">Select Department</option>
+                                <option value="accounting">Accounting</option>
+                                <option value="tax">Tax Services</option>
+                                <option value="audit">Audit</option>
+                                <option value="consulting">Consulting</option>
+                                <option value="admin">Administration</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Position</label>
+                            <input type="text" id="empPosition">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Monthly Salary *</label>
+                            <input type="number" id="empSalary" required step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Join Date *</label>
+                            <input type="date" id="empJoinDate" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tax Withholding (%)</label>
+                            <input type="number" id="taxWithholding" value="0" min="0" max="100" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Benefits Deduction</label>
+                            <input type="number" id="benefitsDeduction" value="0" step="0.01">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success">Add Employee</button>
+                    <button type="reset" class="btn btn-danger">Clear Form</button>
+                </form>
+            </div>
+
+            <div class="section">
+                <h2>Payroll Records</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Position</th>
+                                <th>Gross Salary</th>
+                                <th>Deductions</th>
+                                <th>Net Salary</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payrollList">
+                            <tr>
+                                <td colspan="8" style="text-align: center; color: #7f8c8d;">No employees added yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        const data = {
+            clients: [],
+            taxFilings: [],
+            employees: [],
+            activities: []
+        };
+
+        // Tab switching
+        function switchTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const navTabs = document.querySelectorAll('.nav-tab');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            navTabs.forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Show alert
+        function showAlert(elementId, message, isError = false) {
+            const alert = document.getElementById(elementId);
+            alert.textContent = message;
+            alert.className = isError ? 'alert alert-error show' : 'alert alert-success show';
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 3000);
+        }
+
+        // Add activity log
+        function addActivity(activity, module, status) {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString() + ' ' + now.toLocaleTimeString();
+            data.activities.unshift({ date: dateStr, activity, module, status });
+            if (data.activities.length > 10) data.activities.pop();
+            updateActivityLog();
+        }
+
+        // Update activity log
+        function updateActivityLog() {
+            const tbody = document.getElementById('activityLog');
+            if (data.activities.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: #7f8c8d;">No recent activity</td></tr>';
+            } else {
+                tbody.innerHTML = data.activities.map(act => `
+                    <tr>
+                        <td>${act.date}</td>
+                        <td>${act.activity}</td>
+                        <td><span class="badge badge-info">${act.module}</span></td>
+                        <td><span class="badge badge-${act.status === 'Success' ? 'success' : 'warning'}">${act.status}</span></td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Update dashboard
+        function updateDashboard() {
+            document.getElementById('totalClients').textContent = data.clients.length;
+            document.getElementById('pendingTax').textContent = data.taxFilings.filter(t => t.status === 'Pending').length;
+            document.getElementById('activeEmployees').textContent = data.employees.length;
+            
+            const totalPayroll = data.employees.reduce((sum, emp) => sum + parseFloat(emp.netSalary || 0), 0);
+            document.getElementById('monthlyPayroll').textContent = '$' + totalPayroll.toLocaleString('en-US', {minimumFractionDigits: 2});
+        }
+
+        // Client Form Handler
+        document.getElementById('clientForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const client = {
+                id: 'CL' + (data.clients.length + 1).toString().padStart(4, '0'),
+                name: document.getElementById('clientName').value,
+                company: document.getElementById('companyName').value,
+                email: document.getElementById('clientEmail').value,
+                phone: document.getElementById('clientPhone').value,
+                accountType: document.getElementById('accountType').value,
+                balance: parseFloat(document.getElementById('openingBalance').value),
+                status: 'Active'
+            };
+            
+            data.clients.push(client);
+            updateClientList();
+            updateDashboard();
+            addActivity(`New client added: ${client.name}`, 'Client Ledger', 'Success');
+            showAlert('ledgerAlert', 'Client added successfully!');
+            this.reset();
+        });
+
+        // Update client list
+        function updateClientList() {
+            const tbody = document.getElementById('clientList');
+            if (data.clients.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #7f8c8d;">No clients added yet</td></tr>';
+            } else {
+                tbody.innerHTML = data.clients.map(client => `
+                    <tr>
+                        <td>${client.id}</td>
+                        <td>${client.name}</td>
+                        <td>${client.company || 'N/A'}</td>
+                        <td>${client.email}</td>
+                        <td><span class="badge badge-info">${client.accountType}</span></td>
+                        <td>$${client.balance.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+                        <td><span class="badge badge-success">${client.status}</span></td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Tax Form Handler
+        document.getElementById('taxForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const taxFiling = {
+                id: 'TX' + (data.taxFilings.length + 1).toString().padStart(4, '0'),
+                clientName: document.getElementById('taxClientName').value,
+                taxYear: document.getElementById('taxYear').value,
+                filingType: document.getElementById('filingType').value,
+                dueDate: document.getElementById('taxDueDate').value,
+                grossIncome: parseFloat(document.getElementById('grossIncome').value),
+                deductions: parseFloat(document.getElementById('totalDeductions').value),
+                notes: document.getElementById('taxNotes').value,
+                status: 'Pending'
+            };
+            
+            data.taxFilings.push(taxFiling);
+            updateTaxList();
+            updateDashboard();
+            addActivity(`Tax return filed for: ${taxFiling.clientName}`, 'Tax Filing', 'Success');
+            showAlert('taxAlert', 'Tax return filed successfully!');
+            this.reset();
+        });
+
+        // Update tax list
+        function updateTaxList() {
+            const tbody = document.getElementById('taxList');
+            if (data.taxFilings.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #7f8c8d;">No tax returns filed yet</td></tr>';
+            } else {
+                tbody.innerHTML = data.taxFilings.map(tax => `
+                    <tr>
+                        <td>${tax.id}</td>
+                        <td>${tax.clientName}</td>
+                        <td>${tax.taxYear}</td>
+                        <td><span class="badge badge-info">${tax.filingType}</span></td>
+                        <td>${tax.dueDate}</td>
+                        <td>$${tax.grossIncome.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+                        <td><span class="badge badge-warning">${tax.status}</span></td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Payroll Form Handler
+        document.getElementById('payrollForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const salary = parseFloat(document.getElementById('empSalary').value);
+            const taxPercent = parseFloat(document.getElementById('taxWithholding').value) / 100;
+            const benefits = parseFloat(document.getElementById('benefitsDeduction').value);
+            const taxAmount = salary * taxPercent;
+            const totalDeductions = taxAmount + benefits;
+            const netSalary = salary - totalDeductions;
+            
+            const employee = {
+                id: document.getElementById('empId').value,
+                name: document.getElementById('empName').value,
+                department: document.getElementById('empDept').value,
+                position: document.getElementById('empPosition').value,
+                grossSalary: salary,
+                deductions: totalDeductions,
+                netSalary: netSalary,
+                joinDate: document.getElementById('empJoinDate').value,
+                status: 'Active'
+            };
+            
+            data.employees.push(employee);
+            updatePayrollList();
+            updateDashboard();
+            addActivity(`New employee added: ${employee.name}`, 'Payroll', 'Success');
+            showAlert('payrollAlert', 'Employee added successfully!');
+            this.reset();
+        });
+
+        // Update payroll list
+        function updatePayrollList() {
+            const tbody = document.getElementById('payrollList');
+            if (data.employees.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #7f8c8d;">No employees added yet</td></tr>';
+            } else {
+                tbody.innerHTML = data.employees.map(emp => `
+                    <tr>
+                        <td>${emp.id}</td>
+                        <td>${emp.name}</td>
+                        <td><span class="badge badge-info">${emp.department}</span></td>
+                        <td>${emp.position || 'N/A'}</td>
+                        <td>$${emp.grossSalary.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+                        <td>$${emp.deductions.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+                        <td>$${emp.netSalary.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
+                        <td><span class="badge badge-success">${emp.status}</span></td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Initialize
+        updateDashboard();
+    </script>
+</body>
+</html>
